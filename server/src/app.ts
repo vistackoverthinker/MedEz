@@ -8,8 +8,12 @@ import { isDatabaseConnected } from "./config/db.js";
 import { createRequireAuth, requireClientScope, requireRole, type UserLookupFn } from "./middleware/auth.js";
 import { createAuditRouter } from "./modules/audit/audit.routes.js";
 import { createAuthRouter } from "./modules/auth/auth.routes.js";
+import { createBatchesRouter } from "./modules/batches/batches.routes.js";
+import { createMedicinesRouter } from "./modules/medicines/medicines.routes.js";
+import { createMovementsRouter } from "./modules/movements/movements.routes.js";
 import { createPortalRouter } from "./modules/portal/portal.routes.js";
 import { createSettingsRouter } from "./modules/settings/settings.routes.js";
+import { createSuppliersRouter } from "./modules/suppliers/suppliers.routes.js";
 import { createUsersRouter } from "./modules/users/users.routes.js";
 import { AppError } from "./utils/errors.js";
 
@@ -79,6 +83,30 @@ export function createApp(options: AppOptions) {
     requireAuth,
     requireRole("distributor_admin"),
     createAuditRouter()
+  );
+  app.use(
+    "/api/v1/admin/suppliers",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createSuppliersRouter()
+  );
+  app.use(
+    "/api/v1/admin/medicines",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createMedicinesRouter()
+  );
+  app.use(
+    "/api/v1/admin/batches",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createBatchesRouter()
+  );
+  app.use(
+    "/api/v1/admin/movements",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createMovementsRouter()
   );
 
   app.use(

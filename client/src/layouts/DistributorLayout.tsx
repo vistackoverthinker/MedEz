@@ -1,11 +1,30 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Building2, ClipboardList, KeyRound, LayoutDashboard, LogOut, Menu, Pill, Settings, Users, X } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Building2,
+  ClipboardList,
+  KeyRound,
+  Layers,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Package,
+  Pill,
+  Settings,
+  Truck,
+  Users,
+  X
+} from "lucide-react";
 import { apiClient } from "../lib/apiClient";
 import { useAuthStore } from "../stores/authStore";
 
 const navItems = [
   { to: "/distributor", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/distributor/medicines", label: "Medicines", icon: Package, end: false },
+  { to: "/distributor/batches", label: "Batches & FEFO", icon: Layers, end: false },
+  { to: "/distributor/suppliers", label: "Suppliers", icon: Truck, end: false },
+  { to: "/distributor/movements", label: "Stock Movements", icon: ArrowLeftRight, end: false },
   { to: "/distributor/settings", label: "Company & GST Settings", icon: Settings, end: false },
   { to: "/distributor/users", label: "Users & Access", icon: Users, end: false },
   { to: "/distributor/audit-logs", label: "Audit Logs", icon: ClipboardList, end: false },

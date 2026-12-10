@@ -3,11 +3,21 @@ import { Link } from "react-router-dom";
 import type { AuditLogItem, CompanySettingsResponse, HealthResponse, UserListItem } from "@medez/shared";
 import { apiClient, extractApiErrorMessage } from "../../lib/apiClient";
 
+interface InventoryStats {
+  totalActiveMedicines: number;
+  inStockCount: number;
+  lowStockCount: number;
+  outOfStockCount: number;
+  nearExpiryBatchCount: number;
+  expiredBatchCount: number;
+}
+
 export function DistributorOverviewPage() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [settings, setSettings] = useState<CompanySettingsResponse | null>(null);
   const [users, setUsers] = useState<UserListItem[]>([]);
   const [recentAudits, setRecentAudits] = useState<AuditLogItem[]>([]);
+  const [invStats, setInvStats] = useState<InventoryStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -17,14 +27,16 @@ export function DistributorOverviewPage() {
       apiClient.get<HealthResponse>("/health"),
       apiClient.get<{ settings: CompanySettingsResponse | null }>("/admin/settings"),
       apiClient.get<{ users: UserListItem[] }>("/admin/users"),
-      apiClient.get<{ items: AuditLogItem[] }>("/admin/audit-logs?limit=5")
+      apiClient.get<{ items: AuditLogItem[] }>("/admin/audit-logs?limit=5"),
+      apiClient.get<{ stats: InventoryStats }>("/admin/medicines/stats")
     ])
-      .then(([hRes, sRes, uRes, aRes]) => {
+      .then(([hRes, sRes, uRes, aRes, mRes]) => {
         if (!active) return;
         setHealth(hRes.data);
         setSettings(sRes.data.settings);
         setUsers(uRes.data.users);
         setRecentAudits(aRes.data.items);
+        setInvStats(mRes.data.stats);
         setError(null);
       })
       .catch((err) => {
@@ -48,7 +60,7 @@ export function DistributorOverviewPage() {
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Distributor Overview</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Security, company GST profile, and access control summary.
+          Inventory alerts, company GST profile, and access control summary.
         </p>
       </div>
 
@@ -58,7 +70,37 @@ export function DistributorOverviewPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-medium text-slate-500 uppercase">Active Medicines</p>
+          <p className="mt-2 text-2xl font-semibold text-slate-900">
+            {invStats?.totalActiveMedicines ?? 0}
+          </p>
+          <Link to="/distributor/medicines" className="mt-1 inline-block text-xs font-medium text-teal-700 hover:underline">
+            View catalogue
+          </Link>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-medium text-slate-500 uppercase">Low / Out of Stock</p>
+          <p className="mt-2 text-2xl font-semibold text-amber-700">
+            {invStats?.lowStockCount ?? 0} low · {invStats?.outOfStockCount ?? 0} out
+          </p>
+          <Link to="/distributor/medicines" className="mt-1 inline-block text-xs font-medium text-teal-700 hover:underline">
+            Review stock levels
+          </Link>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-medium text-slate-500 uppercase">Expiry Alerts</p>
+          <p className="mt-2 text-2xl font-semibold text-rose-700">
+            {invStats?.nearExpiryBatchCount ?? 0} near · {invStats?.expiredBatchCount ?? 0} expired
+          </p>
+          <Link to="/distributor/batches" className="mt-1 inline-block text-xs font-medium text-teal-700 hover:underline">
+            Inspect batches
+          </Link>
+        </div>
+
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <p className="text-xs font-medium text-slate-500 uppercase">API &amp; Database</p>
           <p className="mt-2 text-lg font-semibold text-slate-900">

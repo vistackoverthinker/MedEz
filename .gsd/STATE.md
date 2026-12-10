@@ -1,39 +1,32 @@
 ---
-updated: 2026-12-11T01:00:00+05:30
+updated: 2026-12-11T01:09:00+05:30
 ---
 
 # Project State
 
 ## Current Position
 
-**Milestone:** Milestone 2 — Auth, RBAC, Settings & Audit Logging
-**Phase:** 2 - Auth, RBAC, Settings & Audit Logging (Complete)
+**Milestone:** Milestone 3 — Medicine Catalogue, Batches & Inventory Movements
+**Phase:** 3 - Medicine Catalogue, Batches & Inventory Movements (Complete)
 **Status:** verified
-**Plan:** Ready for Phase 3 (Medicine Catalogue, Batches & Inventory Movements)
+**Plan:** Ready for Phase 4 (Safe CSV Import Wizard)
 
 ## Last Action
 
-Completed Phase 2: implemented `users`, `company_settings`, and `audit_logs` models, JWT access/refresh authentication with HTTP-only cookie + token rotation, bcrypt password hashing, RBAC and `requireClientScope()` isolation middleware, admin settings/users/audit routes, portal overview route, seed script, and React login + Distributor/Pharmacy portal UIs. Verified `typecheck`, `build:server`, `build:client`, and `9/9` Vitest tests.
+Completed Phase 3: added `@medez/shared` inventory schemas & classifiers, `Supplier`, `Medicine`, `MedicineBatch`, and `InventoryMovement` Mongoose models, MongoDB transaction helper, pure + transactional FEFO allocation engine, admin CRUD/adjustment/ledger routes, and Distributor Medicines/Batches/Suppliers/Movements pages. Verified `typecheck`, `build:server`, `build:client`, and `14/14` Vitest tests.
 
 ## Next Steps
 
-1. Implement Phase 3 models (`medicines`, `medicine_batches`, `suppliers`, `inventory_movements`).
-2. Build FEFO stock allocator, low-stock/near-expiry/expired highlighting, movement audit trail, and Distributor Medicine/Batch management UI.
+1. Implement Phase 4 (`csv_import_history` model, Multer CSV upload, PapaParse preview, column mapping, Zod validation, duplicate detection, error report, and explicit confirmation commit).
 
 ## Active Decisions
 
 | Decision | Choice | Made | Affects |
 |----------|--------|------|---------|
-| Monorepo structure | npm workspaces (`shared`, `server`, `client`) | 2026-12-11 | All phases |
-| GSD Spec Lock | `.gsd/SPEC.md` marked `FINALIZED` before application code | 2026-12-11 | Phase 1+ |
-| Password hashing | `bcryptjs` (pure JS, 12 rounds) | 2026-12-11 | Phase 2 |
-| Refresh token strategy | HTTP-only cookie + SHA-256 hash stored on `users` for revocation & reuse detection | 2026-12-11 | Phase 2 |
-| Strict client isolation | `requireClientScope()` checks active `clientId` and blocks conflicting params/query/body `clientId` | 2026-12-11 | Phase 2, 5, 6, 7, 8 |
+| FEFO allocation rule | Exclude expired (`expiryDate <= now`), sort `expiryDate ASC`, `_id ASC` | 2026-12-11 | Phase 3, 6 |
+| Stock & expiry classifiers | Shared pure functions in `@medez/shared` for consistent server/UI flags | 2026-12-11 | Phase 3, 4, 9 |
+| Transactional batch & stock updates | `runInTransaction()` writes batch updates + `inventory_movements` + `audit_logs` atomically | 2026-12-11 | Phase 3, 4, 6 |
 
 ## Blockers
 
 None.
-
-## Concerns
-
-- WhatsApp Cloud API and cloud storage credentials are unavailable; Phase 8 will use click-to-chat/Web Share and local `uploads/` (gitignored).
