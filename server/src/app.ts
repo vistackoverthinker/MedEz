@@ -1,17 +1,39 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type NextFunction, type Request, type Response } from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import { healthResponseSchema } from "@medez/shared";
 import { isDatabaseConnected } from "./config/db.js";
+import { createRequireAuth, requireClientScope, requireRole, type UserLookupFn } from "./middleware/auth.js";
+import { createAuditRouter } from "./modules/audit/audit.routes.js";
+import { createAuthRouter } from "./modules/auth/auth.routes.js";
+import { createPortalRouter } from "./modules/portal/portal.routes.js";
+import { createSettingsRouter } from "./modules/settings/settings.routes.js";
+import { createUsersRouter } from "./modules/users/users.routes.js";
+import { AppError } from "./utils/errors.js";
 
 export interface AppOptions {
   clientUrl: string;
   nodeEnv: string;
+  jwtAccessSecret?: string;
+  jwtRefreshSecret?: string;
+  jwtAccessExpiresIn?: string;
+  jwtRefreshExpiresIn?: string;
+  userLookup?: UserLookupFn;
 }
 
 export function createApp(options: AppOptions) {
   const app = express();
+  const isProduction = options.nodeEnv === "production";
+  const authConfig = {
+    jwtAccessSecret: options.jwtAccessSecret ?? "test-access-secret-not-for-production",
+    jwtRefreshSecret: options.jwtRefreshSecret ?? "test-refresh-secret-not-for-production",
+    jwtAccessExpiresIn: options.jwtAccessExpiresIn ?? "15m",
+    jwtRefreshExpiresIn: options.jwtRefreshExpiresIn ?? "7d"
+  };
+
+  const requireAuth = createRequireAuth(authConfig.jwtAccessSecret, options.userLookup);
 
   app.use(helmet());
   app.use(
@@ -21,6 +43,7 @@ export function createApp(options: AppOptions) {
     })
   );
   app.use(express.json({ limit: "2mb" }));
+  app.use(cookieParser());
 
   if (options.nodeEnv !== "test") {
     app.use(morgan("dev"));
@@ -37,6 +60,35 @@ export function createApp(options: AppOptions) {
     res.status(200).json(payload);
   });
 
+  app.use("/api/v1/auth", createAuthRouter(authConfig, requireAuth, isProduction));
+
+  app.use(
+    "/api/v1/admin/settings",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createSettingsRouter()
+  );
+  app.use(
+    "/api/v1/admin/users",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createUsersRouter()
+  );
+  app.use(
+    "/api/v1/admin/audit-logs",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createAuditRouter()
+  );
+
+  app.use(
+    "/api/v1/portal",
+    requireAuth,
+    requireRole("pharmacy_client"),
+    requireClientScope(),
+    createPortalRouter()
+  );
+
   app.use((_req: Request, res: Response) => {
     res.status(404).json({
       error: {
@@ -47,9 +99,21 @@ export function createApp(options: AppOptions) {
   });
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-    const status = err instanceof Error && "statusCode" in err && typeof err.statusCode === "number"
-      ? err.statusCode
-      : 500;
+    if (err instanceof AppError) {
+      res.status(err.statusCode).json({
+        error: {
+          code: err.code,
+          message: err.message,
+          ...(err.details ? { details: err.details } : {})
+        }
+      });
+      return;
+    }
+
+    const status =
+      err instanceof Error && "statusCode" in err && typeof err.statusCode === "number"
+        ? err.statusCode
+        : 500;
     const message = err instanceof Error ? err.message : "Internal server error";
     res.status(status).json({
       error: {

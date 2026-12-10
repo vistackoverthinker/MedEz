@@ -1,19 +1,19 @@
 ---
 milestone: MedEz v1.0
-version: 0.1.0
-updated: 2026-12-11T00:44:30+05:30
+version: 0.2.0
+updated: 2026-12-11T01:00:00+05:30
 ---
 
 # Roadmap
 
-> **Current Phase:** 2 - Auth, RBAC, Settings & Audit Logging
+> **Current Phase:** 3 - Medicine Catalogue, Batches & Inventory Movements
 > **Status:** ready
 
 ## Must-Haves (from SPEC)
 
 - [x] Monorepo (`shared`, `server`, `client`) with strict TypeScript, Express 5, Mongoose 9, React 19, Vite 8, Tailwind CSS
-- [x] Verified MongoDB Atlas connection (ping confirmed); 18 schema-backed collections planned across Phases 2–8
-- [ ] JWT auth + RBAC + strict client isolation + no public distributor registration
+- [x] Verified MongoDB Atlas connection (ping confirmed); 3 of 18 collections implemented (`users`, `company_settings`, `audit_logs`)
+- [x] JWT auth + RBAC + strict client isolation + no public distributor registration
 - [ ] Batch-level FEFO inventory + movement audit trail + CSV import wizard
 - [ ] Client pricing, non-deducting cart, transactional orders, unavailable medicine requests
 - [ ] Configurable GST invoicing, immutable snapshots, PDFKit, credit notes, WhatsApp sharing
@@ -27,16 +27,18 @@ updated: 2026-12-11T00:44:30+05:30
 **Status:** ✅ Complete
 **Objective:** Configure local Git, baseline ignore/env files, npm workspaces (`shared`, `server`, `client`), TypeScript, Express 5 health server, React 19 + Vite 8 + Tailwind shell, and verify MongoDB Atlas connectivity from the project.
 
-**Plans:**
-- [x] Plan 1.1: Git identity, `.gitignore`, `.env.example`, and GSD specification
-- [x] Plan 1.2: npm workspaces, TypeScript config, `shared` package, `server` Express 5 bootstrap, `client` Vite/React/Tailwind shell, and Atlas ping verification
-
 ---
 
 ### Phase 2: Auth, RBAC, Settings & Audit Logging
-**Status:** ⬜ Not Started
-**Objective:** Implement `users`, `company_settings`, `audit_logs`, JWT access/refresh flow, bcrypt hashing, strict distributor vs client isolation middleware, and admin seed script.
+**Status:** ✅ Complete
+**Objective:** Implement `users`, `company_settings`, `audit_logs`, JWT access/refresh flow, bcrypt hashing, strict distributor vs client isolation middleware, admin settings/user/audit endpoints, seed script, and role-based portal login UI.
 **Depends on:** Phase 1
+
+**Plans:**
+- [x] Plan 2.1: Install auth dependencies (`bcryptjs`, `jsonwebtoken`, `cookie-parser`) and define `@medez/shared` auth, settings, user, and audit schemas
+- [x] Plan 2.2: Implement `User`, `CompanySettings`, `AuditLog` Mongoose models, auth/RBAC/isolation middleware, and auth/admin/portal routes
+- [x] Plan 2.3: Implement seed script, client auth store/interceptors, login UI, Distributor Settings/Users/Audit UI, and Pharmacy Portal shell
+- [x] Plan 2.4: Add unit & Supertest integration tests, verify typechecks/builds/tests, and commit Phase 2
 
 ---
 

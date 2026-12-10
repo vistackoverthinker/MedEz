@@ -1,24 +1,24 @@
 ---
-updated: 2026-12-11T00:44:30+05:30
+updated: 2026-12-11T01:00:00+05:30
 ---
 
 # Project State
 
 ## Current Position
 
-**Milestone:** Milestone 1 — Project & Database Foundation
-**Phase:** 1 - Project & Database Foundation (Complete)
+**Milestone:** Milestone 2 — Auth, RBAC, Settings & Audit Logging
+**Phase:** 2 - Auth, RBAC, Settings & Audit Logging (Complete)
 **Status:** verified
-**Plan:** Ready for Phase 2 (Auth, RBAC, Settings & Audit Logging)
+**Plan:** Ready for Phase 3 (Medicine Catalogue, Batches & Inventory Movements)
 
 ## Last Action
 
-Completed Milestone 1 setup: configured local Git identity, created `shared`, `server`, and `client` npm workspaces, verified MongoDB Atlas ping (`medez` database) via `npm run verify:atlas`, passed `npm run typecheck`, `npm run build` (shared/server/client), and `npm test` (health endpoint test).
+Completed Phase 2: implemented `users`, `company_settings`, and `audit_logs` models, JWT access/refresh authentication with HTTP-only cookie + token rotation, bcrypt password hashing, RBAC and `requireClientScope()` isolation middleware, admin settings/users/audit routes, portal overview route, seed script, and React login + Distributor/Pharmacy portal UIs. Verified `typecheck`, `build:server`, `build:client`, and `9/9` Vitest tests.
 
 ## Next Steps
 
-1. Design and implement Phase 2 (`users`, `company_settings`, `audit_logs` schemas, JWT access/refresh authentication, bcrypt hashing, RBAC + client isolation middleware, and distributor admin seed script).
-2. Add auth integration tests and login UI for Distributor and Pharmacy portals.
+1. Implement Phase 3 models (`medicines`, `medicine_batches`, `suppliers`, `inventory_movements`).
+2. Build FEFO stock allocator, low-stock/near-expiry/expired highlighting, movement audit trail, and Distributor Medicine/Batch management UI.
 
 ## Active Decisions
 
@@ -26,7 +26,9 @@ Completed Milestone 1 setup: configured local Git identity, created `shared`, `s
 |----------|--------|------|---------|
 | Monorepo structure | npm workspaces (`shared`, `server`, `client`) | 2026-12-11 | All phases |
 | GSD Spec Lock | `.gsd/SPEC.md` marked `FINALIZED` before application code | 2026-12-11 | Phase 1+ |
-| Vite / React / Tailwind | Vite 8 + `@vitejs/plugin-react` 6 + `@tailwindcss/vite` 4 | 2026-12-11 | Client |
+| Password hashing | `bcryptjs` (pure JS, 12 rounds) | 2026-12-11 | Phase 2 |
+| Refresh token strategy | HTTP-only cookie + SHA-256 hash stored on `users` for revocation & reuse detection | 2026-12-11 | Phase 2 |
+| Strict client isolation | `requireClientScope()` checks active `clientId` and blocks conflicting params/query/body `clientId` | 2026-12-11 | Phase 2, 5, 6, 7, 8 |
 
 ## Blockers
 

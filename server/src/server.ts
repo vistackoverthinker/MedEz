@@ -14,7 +14,11 @@ async function bootstrap() {
 
   const app = createApp({
     clientUrl: env.CLIENT_URL,
-    nodeEnv: env.NODE_ENV
+    nodeEnv: env.NODE_ENV,
+    jwtAccessSecret: env.JWT_ACCESS_SECRET,
+    jwtRefreshSecret: env.JWT_REFRESH_SECRET,
+    jwtAccessExpiresIn: env.JWT_ACCESS_EXPIRES_IN,
+    jwtRefreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN
   });
 
   const server = app.listen(env.PORT, () => {
