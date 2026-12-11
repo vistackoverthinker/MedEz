@@ -49,13 +49,14 @@ export function createAdminOrdersRouter() {
   });
 
   router.post("/:id/confirm", validateBody(confirmOrderSchema), async (req: Request, res: Response) => {
-    const order = await confirmOrderByAdmin(
+    const result = await confirmOrderByAdmin(
       paramString(req.params.id),
       req.body as ConfirmOrderInput,
       req.user!,
       { ipAddress: req.ip, userAgent: req.get("user-agent") }
     );
-    res.status(200).json({ order });
+    const { generatedInvoice, ...order } = result;
+    res.status(200).json({ order, generatedInvoice });
   });
 
   router.post("/:id/dispatch", async (req: Request, res: Response) => {

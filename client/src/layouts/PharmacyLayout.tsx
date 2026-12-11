@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Bell, ClipboardList, KeyRound, LayoutDashboard, LogOut, MessageSquarePlus, PackageSearch, Pill, ShoppingCart } from "lucide-react";
+import { Bell, ClipboardList, KeyRound, LayoutDashboard, LogOut, MessageSquarePlus, PackageSearch, Pill, ReceiptText, ShoppingCart } from "lucide-react";
 import { apiClient } from "../lib/apiClient";
 import { useAuthStore } from "../stores/authStore";
 import { useCartStore } from "../stores/cartStore";
@@ -22,7 +22,7 @@ export function PharmacyLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-200 bg-white print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/portal" className="flex items-center gap-2.5">
@@ -77,6 +77,17 @@ export function PharmacyLayout() {
               >
                 <ClipboardList className="h-4 w-4" />
                 Orders
+              </NavLink>
+              <NavLink
+                to="/portal/invoices"
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+                    isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
+                  }`
+                }
+              >
+                <ReceiptText className="h-4 w-4" />
+                Invoices
               </NavLink>
               <NavLink
                 to="/portal/requests"

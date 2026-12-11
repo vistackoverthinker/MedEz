@@ -6,6 +6,7 @@ import {
   resolveEffectiveUnitPrice,
   type CancelOrderInput,
   type ConfirmOrderInput,
+  type InvoiceDetailView,
   type OrderDetailView,
   type OrderItemView,
   type OrderListQuery,
@@ -18,6 +19,7 @@ import { ClientModel } from "../../models/Client.js";
 import { ClientPricingModel } from "../../models/ClientPricing.js";
 import { CompanySettingsModel } from "../../models/CompanySettings.js";
 import { InventoryMovementModel } from "../../models/InventoryMovement.js";
+import { InvoiceModel } from "../../models/Invoice.js";
 import { MedicineModel } from "../../models/Medicine.js";
 import { MedicineBatchModel } from "../../models/MedicineBatch.js";
 import { OrderModel, type IOrder } from "../../models/Order.js";
@@ -27,6 +29,10 @@ import { AppError } from "../../utils/errors.js";
 import { runInTransaction } from "../../utils/transaction.js";
 import type { RequestMeta } from "../auth/auth.service.js";
 import { computeFefoAllocation, type FefoCandidateBatch } from "../batches/fefo.js";
+import {
+  cancelInvoiceWithCreditNoteInSession,
+  generateInvoiceForOrderInSession
+} from "../invoices/invoices.service.js";
 import { createNotificationInSession } from "../notifications/notifications.service.js";
 
 function generateOrderNumber(): string {
@@ -442,7 +448,7 @@ export async function confirmOrderByAdmin(
   input: ConfirmOrderInput,
   actor: AuthenticatedUser,
   meta: RequestMeta
-): Promise<OrderDetailView> {
+): Promise<OrderDetailView & { generatedInvoice: InvoiceDetailView | null }> {
   if (!mongoose.isValidObjectId(orderId)) {
     throw new AppError(400, "INVALID_ORDER_ID", "Invalid order ID");
   }
@@ -629,9 +635,20 @@ export async function confirmOrderByAdmin(
       { session }
     );
 
+    let generatedInvoice: InvoiceDetailView | null = null;
+    if (input.autoGenerateInvoice !== false && subtotal > 0) {
+      generatedInvoice = await generateInvoiceForOrderInSession({
+        session,
+        orderId: String(order._id),
+        actor,
+        meta
+      });
+    }
+
     return {
       ...toOrderSummary(order),
-      items: items.map(toOrderItemView)
+      items: items.map(toOrderItemView),
+      generatedInvoice
     };
   });
 }
@@ -887,6 +904,28 @@ export async function cancelOrder(params: {
           slice.reserved = false;
         }
         await item.save({ session });
+      }
+
+      const activeInvoice = await InvoiceModel.findOne({
+        orderId: order._id,
+        documentType: "tax_invoice",
+        status: { $ne: "cancelled" }
+      })
+        .select("_id")
+        .session(session)
+        .lean();
+
+      if (activeInvoice) {
+        await cancelInvoiceWithCreditNoteInSession({
+          session,
+          invoiceId: String(activeInvoice._id),
+          input: {
+            reason: params.input.reason || `Order ${order.orderNumber} cancelled`,
+            issueCreditNote: true
+          },
+          actor: params.actor,
+          meta: params.meta
+        });
       }
     }
 

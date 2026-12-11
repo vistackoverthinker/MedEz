@@ -11,6 +11,7 @@ import { createAuthRouter } from "./modules/auth/auth.routes.js";
 import { createBatchesRouter } from "./modules/batches/batches.routes.js";
 import { createClientsRouter } from "./modules/clients/clients.routes.js";
 import { createImportsRouter } from "./modules/imports/imports.routes.js";
+import { createAdminInvoicesRouter } from "./modules/invoices/invoices.routes.js";
 import { createMedicinesRouter } from "./modules/medicines/medicines.routes.js";
 import { createMovementsRouter } from "./modules/movements/movements.routes.js";
 import { createNotificationsRouter } from "./modules/notifications/notifications.routes.js";
@@ -144,6 +145,12 @@ export function createApp(options: AppOptions) {
     requireAuth,
     requireRole("distributor_admin"),
     createAdminRequestsRouter()
+  );
+  app.use(
+    "/api/v1/admin/invoices",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createAdminInvoicesRouter()
   );
 
   app.use(

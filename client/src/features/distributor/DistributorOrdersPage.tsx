@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { ORDER_STATUSES, type OrderDetailView, type OrderSummaryView } from "@medez/shared";
+import {
+  ORDER_STATUSES,
+  type InvoiceDetailView,
+  type OrderDetailView,
+  type OrderSummaryView
+} from "@medez/shared";
+import { Link } from "react-router-dom";
+import { WhatsAppShareButton } from "../../components/WhatsAppShareButton";
 import { apiClient, extractApiErrorMessage } from "../../lib/apiClient";
 
 const STATUS_STYLE: Record<OrderSummaryView["status"], string> = {
@@ -17,6 +24,8 @@ export function DistributorOrdersPage() {
   const [selectedOrder, setSelectedOrder] = useState<OrderDetailView | null>(null);
   const [approvedQtyMap, setApprovedQtyMap] = useState<Record<string, number>>({});
   const [distributorNote, setDistributorNote] = useState("");
+  const [autoGenerateInvoice, setAutoGenerateInvoice] = useState(true);
+  const [generatedInvoice, setGeneratedInvoice] = useState<InvoiceDetailView | null>(null);
   const [statusFilter, setStatusFilter] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -45,11 +54,14 @@ export function DistributorOrdersPage() {
     void loadOrders();
   }, [loadOrders]);
 
-  const openDetail = async (id: string) => {
+  const openDetail = async (id: string, preserveGeneratedInvoice = false) => {
     try {
       const res = await apiClient.get<{ order: OrderDetailView }>(`/admin/orders/${id}`);
       const ord = res.data.order;
       setSelectedOrder(ord);
+      if (!preserveGeneratedInvoice) {
+        setGeneratedInvoice(null);
+      }
       setDistributorNote(ord.distributorNotes ?? "");
       const qtyInit: Record<string, number> = {};
       for (const item of ord.items) {
@@ -62,14 +74,14 @@ export function DistributorOrdersPage() {
     }
   };
 
-  const runAction = async (fn: () => Promise<void>) => {
+  const runAction = async (fn: () => Promise<boolean | void>) => {
     if (!selectedOrder) return;
     setBusy(true);
     setError(null);
     try {
-      await fn();
+      const keepInvoice = await fn();
       await loadOrders();
-      await openDetail(selectedOrder.id);
+      await openDetail(selectedOrder.id, Boolean(keepInvoice));
     } catch (err) {
       setError(extractApiErrorMessage(err, "Order action failed"));
     } finally {
@@ -187,6 +199,33 @@ export function DistributorOrdersPage() {
             </p>
           ) : null}
 
+          {generatedInvoice ? (
+            <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-semibold text-emerald-900">
+                    Order Confirmed &amp; GST Invoice {generatedInvoice.invoiceNumber} Generated
+                  </p>
+                  <p className="text-xs text-emerald-800">
+                    Grand Total: ₹{generatedInvoice.grandTotal.toFixed(2)} · Recipient:{" "}
+                    {generatedInvoice.clientSnapshot.whatsappNumber ||
+                      generatedInvoice.clientSnapshot.phone}
+                  </p>
+                </div>
+                <Link
+                  to="/distributor/invoices"
+                  className="text-xs font-medium text-emerald-900 underline"
+                >
+                  View All Invoices
+                </Link>
+              </div>
+              <WhatsAppShareButton
+                whatsappShare={generatedInvoice.whatsappShare}
+                label={`Send Invoice to WhatsApp (${generatedInvoice.whatsappShare.recipientPhone || "Share"})`}
+              />
+            </div>
+          ) : null}
+
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
               <thead className="bg-slate-50 text-slate-500 uppercase">
@@ -282,19 +321,39 @@ export function DistributorOrdersPage() {
             ) : null}
 
             {(selectedOrder.status === "submitted" || selectedOrder.status === "under_review") ? (
+              <div className="flex w-full flex-wrap items-center gap-3 pb-1">
+                <label className="flex items-center gap-2 text-xs text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={autoGenerateInvoice}
+                    onChange={(e) => setAutoGenerateInvoice(e.target.checked)}
+                    className="h-4 w-4 rounded border-slate-300"
+                  />
+                  Auto-generate GST Invoice &amp; prepare WhatsApp send on confirmation
+                </label>
+              </div>
+            ) : null}
+
+            {(selectedOrder.status === "submitted" || selectedOrder.status === "under_review") ? (
               <>
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() =>
                     void runAction(async () => {
-                      await apiClient.post(`/admin/orders/${selectedOrder.id}/confirm`, {
+                      const res = await apiClient.post<{
+                        order: OrderDetailView;
+                        generatedInvoice: InvoiceDetailView | null;
+                      }>(`/admin/orders/${selectedOrder.id}/confirm`, {
                         distributorNotes: distributorNote,
+                        autoGenerateInvoice,
                         approvedQuantities: selectedOrder.items.map((i) => ({
                           orderItemId: i.id,
                           approvedQuantity: approvedQtyMap[i.id] ?? i.approvedQuantity
                         }))
                       });
+                      setGeneratedInvoice(res.data.generatedInvoice);
+                      return true;
                     })
                   }
                   className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-medium text-white hover:bg-teal-700 disabled:opacity-60"

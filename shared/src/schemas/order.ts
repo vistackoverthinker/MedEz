@@ -81,6 +81,7 @@ export type ReviewOrderInput = z.infer<typeof reviewOrderSchema>;
 
 export const confirmOrderSchema = z.object({
   distributorNotes: z.string().trim().max(500).optional().or(z.literal("")),
+  autoGenerateInvoice: z.boolean().default(true),
   approvedQuantities: z
     .array(
       z.object({

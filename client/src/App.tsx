@@ -9,6 +9,7 @@ import { BatchesPage } from "./features/distributor/BatchesPage";
 import { ClientsPage } from "./features/distributor/ClientsPage";
 import { CompanySettingsPage } from "./features/distributor/CompanySettingsPage";
 import { CsvImportPage } from "./features/distributor/CsvImportPage";
+import { DistributorInvoicesPage } from "./features/distributor/DistributorInvoicesPage";
 import { DistributorOrdersPage } from "./features/distributor/DistributorOrdersPage";
 import { DistributorOverviewPage } from "./features/distributor/DistributorOverviewPage";
 import { DistributorRequestsPage } from "./features/distributor/DistributorRequestsPage";
@@ -18,6 +19,7 @@ import { SuppliersPage } from "./features/distributor/SuppliersPage";
 import { UsersManagementPage } from "./features/distributor/UsersManagementPage";
 import { PharmacyCartPage } from "./features/pharmacy/PharmacyCartPage";
 import { PharmacyCataloguePage } from "./features/pharmacy/PharmacyCataloguePage";
+import { PharmacyInvoicesPage } from "./features/pharmacy/PharmacyInvoicesPage";
 import { PharmacyOrdersPage } from "./features/pharmacy/PharmacyOrdersPage";
 import { PharmacyOverviewPage } from "./features/pharmacy/PharmacyOverviewPage";
 import { PharmacyRequestsPage } from "./features/pharmacy/PharmacyRequestsPage";
@@ -60,6 +62,7 @@ export function App() {
           <Route path="/distributor" element={<DistributorLayout />}>
             <Route index element={<DistributorOverviewPage />} />
             <Route path="orders" element={<DistributorOrdersPage />} />
+            <Route path="invoices" element={<DistributorInvoicesPage />} />
             <Route path="requests" element={<DistributorRequestsPage />} />
             <Route path="medicines" element={<MedicinesPage />} />
             <Route path="batches" element={<BatchesPage />} />
@@ -81,6 +84,7 @@ export function App() {
             <Route path="catalogue" element={<PharmacyCataloguePage />} />
             <Route path="cart" element={<PharmacyCartPage />} />
             <Route path="orders" element={<PharmacyOrdersPage />} />
+            <Route path="invoices" element={<PharmacyInvoicesPage />} />
             <Route path="requests" element={<PharmacyRequestsPage />} />
             <Route path="notifications" element={<NotificationsPage scope="portal" />} />
             <Route path="security" element={<ChangePasswordCard />} />

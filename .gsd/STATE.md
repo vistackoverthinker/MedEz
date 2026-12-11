@@ -1,23 +1,23 @@
 ---
-updated: 2026-12-11T14:44:00+05:30
+updated: 2026-12-11T14:55:00+05:30
 ---
 
 # Project State
 
 ## Current Position
 
-**Milestone:** Milestone 7 & 8 — Unavailable Medicine Requests + Auto-GST Invoicing & WhatsApp Share
-**Phase:** 7 - Unavailable Medicine Requests
-**Status:** executing
+**Milestone:** Milestone 8 — GST Invoicing, Payments, PDF & WhatsApp Sharing
+**Phase:** 8 - GST Invoicing, Payments, PDF & WhatsApp Sharing (Complete)
+**Status:** verified
+**Plan:** Ready for Phase 9 (Reports, Testing & Production Hardening)
 
 ## Last Action
 
-Completed Phase 6 (`c6617d4`). Implementing Phase 7 (`medicine_requests`), followed immediately by Phase 8 (GST invoicing, auto-invoice + WhatsApp on order confirmation, PDFKit, payments, credit notes).
+Completed Phases 7 and 8 (`631af0e` + Phase 8 commit): implemented `medicine_requests`, `invoice_counters`, `invoices`, `invoice_items`, and `payments` (18/18 collections complete), configurable HSN/CGST/SGST/IGST immutable invoice snapshots, auto-invoice generation on in-stock order confirmation with one-click WhatsApp click-to-chat / native share targeting recipient phone, PDFKit A4 export, print layout, payment recording, and credit-note cancellations. Verified `typecheck`, `build:server`, `build:client`, and `31/31` Vitest tests.
 
 ## Next Steps
 
-1. Complete and verify Phase 7 (`medicine_requests` shared schemas, model, portal/admin APIs, UI, tests).
-2. Implement Phase 8 (`invoices`, `invoice_items`, `invoice_counters`, `payments`, PDFKit, WhatsApp click-to-chat/Web Share, and auto-invoice generation on in-stock order confirmation).
+1. Implement Phase 9 (Sales, Inventory, Expiry, Outstanding Payments, and Order History reports with Recharts + CSV export, final E2E/security/build verification).
 
 ## Blockers
 

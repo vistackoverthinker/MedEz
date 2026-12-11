@@ -12,6 +12,7 @@ import {
 import { validateBody, validateQuery } from "../../middleware/validate.js";
 import { ClientModel } from "../../models/Client.js";
 import { listPermittedCatalogueForClient } from "../catalogue/catalogue.service.js";
+import { createPortalInvoicesRouter } from "../invoices/invoices.routes.js";
 import { createNotificationsRouter } from "../notifications/notifications.routes.js";
 import {
   cancelOrder,
@@ -91,6 +92,7 @@ export function createPortalRouter() {
 
   router.use("/notifications", createNotificationsRouter("portal"));
   router.use("/requests", createPortalRequestsRouter());
+  router.use("/invoices", createPortalInvoicesRouter());
 
   return router;
 }

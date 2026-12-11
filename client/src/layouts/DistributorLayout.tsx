@@ -14,6 +14,7 @@ import {
   MessageSquarePlus,
   Package,
   Pill,
+  ReceiptText,
   Settings,
   ShoppingBag,
   Store,
@@ -27,6 +28,7 @@ import { useAuthStore } from "../stores/authStore";
 const navItems = [
   { to: "/distributor", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/distributor/orders", label: "Orders", icon: ShoppingBag, end: false },
+  { to: "/distributor/invoices", label: "Invoices & GST", icon: ReceiptText, end: false },
   { to: "/distributor/requests", label: "Medicine Requests", icon: MessageSquarePlus, end: false },
   { to: "/distributor/medicines", label: "Medicines", icon: Package, end: false },
   { to: "/distributor/batches", label: "Batches & FEFO", icon: Layers, end: false },
@@ -58,7 +60,7 @@ export function DistributorLayout() {
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-64 border-r border-slate-200 bg-white transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 w-64 border-r border-slate-200 bg-white transition-transform print:hidden lg:static lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -128,7 +130,7 @@ export function DistributorLayout() {
       </aside>
 
       <div className="flex flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:px-8">
+        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 print:hidden lg:px-8">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
