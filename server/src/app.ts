@@ -9,6 +9,7 @@ import { createRequireAuth, requireClientScope, requireRole, type UserLookupFn }
 import { createAuditRouter } from "./modules/audit/audit.routes.js";
 import { createAuthRouter } from "./modules/auth/auth.routes.js";
 import { createBatchesRouter } from "./modules/batches/batches.routes.js";
+import { createImportsRouter } from "./modules/imports/imports.routes.js";
 import { createMedicinesRouter } from "./modules/medicines/medicines.routes.js";
 import { createMovementsRouter } from "./modules/movements/movements.routes.js";
 import { createPortalRouter } from "./modules/portal/portal.routes.js";
@@ -24,6 +25,8 @@ export interface AppOptions {
   jwtRefreshSecret?: string;
   jwtAccessExpiresIn?: string;
   jwtRefreshExpiresIn?: string;
+  uploadDir?: string;
+  maxCsvFileSizeMb?: number;
   userLookup?: UserLookupFn;
 }
 
@@ -107,6 +110,12 @@ export function createApp(options: AppOptions) {
     requireAuth,
     requireRole("distributor_admin"),
     createMovementsRouter()
+  );
+  app.use(
+    "/api/v1/admin/imports",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createImportsRouter(options.uploadDir ?? "./uploads", options.maxCsvFileSizeMb ?? 10)
   );
 
   app.use(

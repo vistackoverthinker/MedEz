@@ -18,7 +18,9 @@ async function bootstrap() {
     jwtAccessSecret: env.JWT_ACCESS_SECRET,
     jwtRefreshSecret: env.JWT_REFRESH_SECRET,
     jwtAccessExpiresIn: env.JWT_ACCESS_EXPIRES_IN,
-    jwtRefreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN
+    jwtRefreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
+    uploadDir: env.UPLOAD_DIR,
+    maxCsvFileSizeMb: env.MAX_CSV_FILE_SIZE_MB
   });
 
   const server = app.listen(env.PORT, () => {

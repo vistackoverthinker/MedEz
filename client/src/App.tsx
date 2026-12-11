@@ -6,6 +6,7 @@ import { LoginPage } from "./features/auth/LoginPage";
 import { AuditLogsPage } from "./features/distributor/AuditLogsPage";
 import { BatchesPage } from "./features/distributor/BatchesPage";
 import { CompanySettingsPage } from "./features/distributor/CompanySettingsPage";
+import { CsvImportPage } from "./features/distributor/CsvImportPage";
 import { DistributorOverviewPage } from "./features/distributor/DistributorOverviewPage";
 import { MedicinesPage } from "./features/distributor/MedicinesPage";
 import { MovementsPage } from "./features/distributor/MovementsPage";
@@ -54,6 +55,7 @@ export function App() {
             <Route path="batches" element={<BatchesPage />} />
             <Route path="suppliers" element={<SuppliersPage />} />
             <Route path="movements" element={<MovementsPage />} />
+            <Route path="imports" element={<CsvImportPage />} />
             <Route path="settings" element={<CompanySettingsPage />} />
             <Route path="users" element={<UsersManagementPage />} />
             <Route path="audit-logs" element={<AuditLogsPage />} />
