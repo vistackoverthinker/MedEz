@@ -1,4 +1,5 @@
 import type { AuthUser, ChangePasswordInput, LoginInput } from "@medez/shared";
+import { ClientModel } from "../../models/Client.js";
 import { UserModel, type IUser } from "../../models/User.js";
 import { AppError } from "../../utils/errors.js";
 import { hashToken, signAccessToken, signRefreshToken, verifyRefreshToken } from "../../utils/jwt.js";
@@ -60,6 +61,16 @@ export async function loginWithEmail(
     throw new AppError(403, "ACCOUNT_INACTIVE", "Account is deactivated. Contact distributor admin.");
   }
 
+  if (user.role === "pharmacy_client") {
+    if (!user.clientId) {
+      throw new AppError(403, "CLIENT_UNBOUND", "Pharmacy account is not linked to a client profile.");
+    }
+    const client = await ClientModel.findById(user.clientId).select("isActive").lean();
+    if (!client || !client.isActive) {
+      throw new AppError(403, "CLIENT_INACTIVE", "Pharmacy client account is deactivated.");
+    }
+  }
+
   const clientId = user.clientId ? String(user.clientId) : null;
   const accessToken = signAccessToken(
     { sub: String(user._id), role: user.role, clientId },
@@ -104,6 +115,16 @@ export async function refreshAuthTokens(
 
   if (!user || !user.isActive || !user.refreshTokenHash) {
     throw new AppError(401, "UNAUTHORIZED", "Refresh session is invalid");
+  }
+
+  if (user.role === "pharmacy_client") {
+    if (!user.clientId) {
+      throw new AppError(401, "UNAUTHORIZED", "Pharmacy account has no linked client");
+    }
+    const client = await ClientModel.findById(user.clientId).select("isActive").lean();
+    if (!client || !client.isActive) {
+      throw new AppError(403, "CLIENT_INACTIVE", "Pharmacy client account is deactivated.");
+    }
   }
 
   if (user.refreshTokenHash !== hashToken(refreshToken)) {

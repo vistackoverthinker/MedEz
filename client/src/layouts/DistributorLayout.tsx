@@ -13,6 +13,7 @@ import {
   Package,
   Pill,
   Settings,
+  Store,
   Truck,
   Users,
   X
@@ -27,6 +28,7 @@ const navItems = [
   { to: "/distributor/suppliers", label: "Suppliers", icon: Truck, end: false },
   { to: "/distributor/movements", label: "Stock Movements", icon: ArrowLeftRight, end: false },
   { to: "/distributor/imports", label: "CSV Import", icon: FileSpreadsheet, end: false },
+  { to: "/distributor/clients", label: "Clients & Pricing", icon: Store, end: false },
   { to: "/distributor/settings", label: "Company & GST Settings", icon: Settings, end: false },
   { to: "/distributor/users", label: "Users & Access", icon: Users, end: false },
   { to: "/distributor/audit-logs", label: "Audit Logs", icon: ClipboardList, end: false },

@@ -9,6 +9,7 @@ import { createRequireAuth, requireClientScope, requireRole, type UserLookupFn }
 import { createAuditRouter } from "./modules/audit/audit.routes.js";
 import { createAuthRouter } from "./modules/auth/auth.routes.js";
 import { createBatchesRouter } from "./modules/batches/batches.routes.js";
+import { createClientsRouter } from "./modules/clients/clients.routes.js";
 import { createImportsRouter } from "./modules/imports/imports.routes.js";
 import { createMedicinesRouter } from "./modules/medicines/medicines.routes.js";
 import { createMovementsRouter } from "./modules/movements/movements.routes.js";
@@ -116,6 +117,12 @@ export function createApp(options: AppOptions) {
     requireAuth,
     requireRole("distributor_admin"),
     createImportsRouter(options.uploadDir ?? "./uploads", options.maxCsvFileSizeMb ?? 10)
+  );
+  app.use(
+    "/api/v1/admin/clients",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createClientsRouter()
   );
 
   app.use(

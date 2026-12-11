@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { UserRole } from "@medez/shared";
+import { ClientModel } from "../models/Client.js";
 import { UserModel } from "../models/User.js";
 import type { AuthenticatedUser } from "../types/express.d.ts";
 import { AppError } from "../utils/errors.js";
@@ -14,6 +15,19 @@ const defaultUserLookup: UserLookupFn = async (userId: string) => {
   if (!user) {
     return null;
   }
+
+  let effectiveActive = user.isActive;
+  if (effectiveActive && user.role === "pharmacy_client") {
+    if (!user.clientId) {
+      effectiveActive = false;
+    } else {
+      const client = await ClientModel.findById(user.clientId).select("isActive").lean();
+      if (!client || !client.isActive) {
+        effectiveActive = false;
+      }
+    }
+  }
+
   return {
     id: String(user._id),
     email: user.email,
@@ -21,7 +35,7 @@ const defaultUserLookup: UserLookupFn = async (userId: string) => {
     phone: user.phone,
     role: user.role,
     clientId: user.clientId ? String(user.clientId) : null,
-    isActive: user.isActive
+    isActive: effectiveActive
   };
 };
 

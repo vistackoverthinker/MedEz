@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import type { CreateUserInput, UpdateUserStatusInput, UserListItem } from "@medez/shared";
+import { ClientModel } from "../../models/Client.js";
 import { UserModel, type IUser } from "../../models/User.js";
 import type { AuthenticatedUser } from "../../types/express.d.ts";
 import { AppError } from "../../utils/errors.js";
@@ -47,7 +48,11 @@ export async function createUserAccount(
     if (!input.clientId || !mongoose.isValidObjectId(input.clientId)) {
       throw new AppError(400, "INVALID_CLIENT_ID", "A valid clientId is required for pharmacy client users");
     }
-    clientObjectId = new mongoose.Types.ObjectId(input.clientId);
+    const client = await ClientModel.findById(input.clientId).select("_id").lean();
+    if (!client) {
+      throw new AppError(404, "CLIENT_NOT_FOUND", "Linked pharmacy client does not exist");
+    }
+    clientObjectId = client._id;
   }
 
   const passwordHash = await hashPassword(input.password);
