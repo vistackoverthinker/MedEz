@@ -13,6 +13,8 @@ import { createClientsRouter } from "./modules/clients/clients.routes.js";
 import { createImportsRouter } from "./modules/imports/imports.routes.js";
 import { createMedicinesRouter } from "./modules/medicines/medicines.routes.js";
 import { createMovementsRouter } from "./modules/movements/movements.routes.js";
+import { createNotificationsRouter } from "./modules/notifications/notifications.routes.js";
+import { createAdminOrdersRouter } from "./modules/orders/orders.routes.js";
 import { createPortalRouter } from "./modules/portal/portal.routes.js";
 import { createSettingsRouter } from "./modules/settings/settings.routes.js";
 import { createSuppliersRouter } from "./modules/suppliers/suppliers.routes.js";
@@ -123,6 +125,18 @@ export function createApp(options: AppOptions) {
     requireAuth,
     requireRole("distributor_admin"),
     createClientsRouter()
+  );
+  app.use(
+    "/api/v1/admin/orders",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createAdminOrdersRouter()
+  );
+  app.use(
+    "/api/v1/admin/notifications",
+    requireAuth,
+    requireRole("distributor_admin"),
+    createNotificationsRouter("admin")
   );
 
   app.use(

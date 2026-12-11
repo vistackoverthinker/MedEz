@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   ArrowLeftRight,
+  Bell,
   Building2,
   ClipboardList,
   FileSpreadsheet,
@@ -13,6 +14,7 @@ import {
   Package,
   Pill,
   Settings,
+  ShoppingBag,
   Store,
   Truck,
   Users,
@@ -23,12 +25,14 @@ import { useAuthStore } from "../stores/authStore";
 
 const navItems = [
   { to: "/distributor", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/distributor/orders", label: "Orders", icon: ShoppingBag, end: false },
   { to: "/distributor/medicines", label: "Medicines", icon: Package, end: false },
   { to: "/distributor/batches", label: "Batches & FEFO", icon: Layers, end: false },
   { to: "/distributor/suppliers", label: "Suppliers", icon: Truck, end: false },
   { to: "/distributor/movements", label: "Stock Movements", icon: ArrowLeftRight, end: false },
   { to: "/distributor/imports", label: "CSV Import", icon: FileSpreadsheet, end: false },
   { to: "/distributor/clients", label: "Clients & Pricing", icon: Store, end: false },
+  { to: "/distributor/notifications", label: "Notifications", icon: Bell, end: false },
   { to: "/distributor/settings", label: "Company & GST Settings", icon: Settings, end: false },
   { to: "/distributor/users", label: "Users & Access", icon: Users, end: false },
   { to: "/distributor/audit-logs", label: "Audit Logs", icon: ClipboardList, end: false },

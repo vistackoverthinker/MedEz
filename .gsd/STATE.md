@@ -1,30 +1,31 @@
 ---
-updated: 2026-12-11T11:39:00+05:30
+updated: 2026-12-11T14:17:00+05:30
 ---
 
 # Project State
 
 ## Current Position
 
-**Milestone:** Milestone 5 — Client Management & Client-Specific Pricing
-**Phase:** 5 - Client Management & Client-Specific Pricing (Complete)
+**Milestone:** Milestone 6 — Client Catalogue, Cart & Transactional Orders
+**Phase:** 6 - Client Catalogue, Cart & Transactional Orders (Complete)
 **Status:** verified
-**Plan:** Ready for Phase 6 (Client Catalogue, Cart & Transactional Orders)
+**Plan:** Ready for Phase 7 (Unavailable Medicine Requests)
 
 ## Last Action
 
-Completed Phase 5: implemented `clients` and `client_pricing` Mongoose models, active-client enforcement across auth login/refresh/middleware, `/api/v1/admin/clients` CRUD/activation/user-linking/pricing-override endpoints, Distributor Clients & Pricing UI, and Pharmacy Overview client profile view. Verified `typecheck`, `build:server`, `build:client`, and `21/21` Vitest tests.
+Completed Phase 6: added `@medez/shared` GST breakdown utility (`CGST+SGST` vs `IGST`) and order/catalogue/notification schemas, created `Order`, `OrderItem`, and `Notification` Mongoose models, implemented permitted client catalogue, non-deducting cart & order submission, distributor order review with transactional FEFO stock reservation on confirm, physical deduction on dispatch, and reservation release on cancellation, plus Pharmacy & Distributor UIs. Verified `typecheck`, `build:server`, `build:client`, and `25/25` Vitest tests.
 
 ## Next Steps
 
-1. Implement Phase 6 (`orders`, `order_items`, `notifications` models, client-scoped permitted medicine catalogue with effective pricing & sellable stock, non-deducting cart, order submission, distributor review, and transaction-safe FEFO stock reservation/deduction).
+1. Implement Phase 7 (`medicine_requests` model, client unavailable-medicine request submission, and distributor response workflow).
 
 ## Active Decisions
 
 | Decision | Choice | Made | Affects |
 |----------|--------|------|---------|
-| Active client enforcement | `requireAuth` checks both `user.isActive` and linked `client.isActive` for `pharmacy_client` | 2026-12-11 | Phase 5, 6, 7, 8 |
-| Client price override | `client_pricing` stores explicit `customPrice` per `(clientId, medicineId)`, falling back to `defaultSalePrice` | 2026-12-11 | Phase 5, 6, 8 |
+| Non-deducting cart | Cart state lives client-side (Zustand); stock is untouched until `confirm` (reserves) and `dispatch` (deducts) | 2026-12-11 | Phase 6 |
+| Inventory movement accounting | `order_reserve` / `order_release` have `quantityDelta: 0` (soft reservation); `order_deduct` records `-qty` on physical dispatch | 2026-12-11 | Phase 6, 9 |
+| GST split calculation | Intra-state (`supplierStateCode === buyerStateCode`) splits `gstRate` 50/50 into CGST+SGST; inter-state uses IGST | 2026-12-11 | Phase 6, 8 |
 
 ## Blockers
 

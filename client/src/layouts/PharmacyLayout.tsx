@@ -1,16 +1,20 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { KeyRound, LayoutDashboard, LogOut, Pill } from "lucide-react";
+import { Bell, ClipboardList, KeyRound, LayoutDashboard, LogOut, PackageSearch, Pill, ShoppingCart } from "lucide-react";
 import { apiClient } from "../lib/apiClient";
 import { useAuthStore } from "../stores/authStore";
+import { useCartStore } from "../stores/cartStore";
 
 export function PharmacyLayout() {
   const navigate = useNavigate();
   const { user, clearSession } = useAuthStore();
+  const { items: cartItems, clearCart } = useCartStore();
+  const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
 
   const handleLogout = async () => {
     try {
       await apiClient.post("/auth/logout");
     } finally {
+      clearCart();
       clearSession();
       navigate("/login", { replace: true });
     }
@@ -19,8 +23,8 @@ export function PharmacyLayout() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+          <div className="flex flex-wrap items-center gap-4">
             <Link to="/portal" className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white">
                 <Pill className="h-4 w-4" />
@@ -28,12 +32,12 @@ export function PharmacyLayout() {
               <span className="text-sm font-semibold text-slate-900">MedEz Pharmacy Portal</span>
             </Link>
 
-            <nav className="flex items-center gap-2">
+            <nav className="flex flex-wrap items-center gap-1.5">
               <NavLink
                 to="/portal"
                 end
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
                     isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
                   }`
                 }
@@ -42,9 +46,53 @@ export function PharmacyLayout() {
                 Overview
               </NavLink>
               <NavLink
+                to="/portal/catalogue"
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+                    isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
+                  }`
+                }
+              >
+                <PackageSearch className="h-4 w-4" />
+                Catalogue
+              </NavLink>
+              <NavLink
+                to="/portal/cart"
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+                    isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
+                  }`
+                }
+              >
+                <ShoppingCart className="h-4 w-4" />
+                Cart ({cartCount})
+              </NavLink>
+              <NavLink
+                to="/portal/orders"
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+                    isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
+                  }`
+                }
+              >
+                <ClipboardList className="h-4 w-4" />
+                Orders
+              </NavLink>
+              <NavLink
+                to="/portal/notifications"
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+                    isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
+                  }`
+                }
+              >
+                <Bell className="h-4 w-4" />
+                Notifications
+              </NavLink>
+              <NavLink
                 to="/portal/security"
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
                     isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
                   }`
                 }
