@@ -61,14 +61,22 @@ export function DistributorLayout() {
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
+      {mobileOpen ? (
+        <div
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-20 bg-slate-900/40 print:hidden lg:hidden"
+          aria-hidden="true"
+        />
+      ) : null}
+
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-64 border-r border-slate-200 bg-white transition-transform print:hidden lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex h-dvh w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform print:hidden lg:sticky lg:top-0 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-5">
           <Link to="/distributor" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-600 text-white">
               <Pill className="h-4 w-4" />
             </div>
             <div>
@@ -86,7 +94,7 @@ export function DistributorLayout() {
           </button>
         </div>
 
-        <nav className="space-y-1 p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -103,16 +111,16 @@ export function DistributorLayout() {
                   }`
                 }
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4 shrink-0" />
                 {item.label}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="absolute right-0 bottom-0 left-0 border-t border-slate-200 p-4">
+        <div className="shrink-0 border-t border-slate-200 bg-white p-4">
           <div className="mb-3 flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-700">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700">
               <Building2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -131,7 +139,7 @@ export function DistributorLayout() {
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 print:hidden lg:px-8">
           <button
             type="button"
