@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   ArrowLeftRight,
+  BarChart3,
   Bell,
   Building2,
   ClipboardList,
@@ -36,6 +37,7 @@ const navItems = [
   { to: "/distributor/movements", label: "Stock Movements", icon: ArrowLeftRight, end: false },
   { to: "/distributor/imports", label: "CSV Import", icon: FileSpreadsheet, end: false },
   { to: "/distributor/clients", label: "Clients & Pricing", icon: Store, end: false },
+  { to: "/distributor/reports", label: "Reports & Analytics", icon: BarChart3, end: false },
   { to: "/distributor/notifications", label: "Notifications", icon: Bell, end: false },
   { to: "/distributor/settings", label: "Company & GST Settings", icon: Settings, end: false },
   { to: "/distributor/users", label: "Users & Access", icon: Users, end: false },

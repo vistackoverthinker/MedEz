@@ -11,6 +11,7 @@ export * from "./schemas/medicineRequest.js";
 export * from "./schemas/movement.js";
 export * from "./schemas/notification.js";
 export * from "./schemas/order.js";
+export * from "./schemas/report.js";
 export * from "./schemas/settings.js";
 export * from "./schemas/supplier.js";
 export * from "./schemas/user.js";

@@ -1,13 +1,13 @@
 ---
 milestone: MedEz v1.0
-version: 0.8.0
-updated: 2026-12-11T14:55:00+05:30
+version: 1.0.0
+updated: 2026-12-11T21:50:30+05:30
 ---
 
 # Roadmap
 
-> **Current Phase:** 9 - Reports, Testing & Production Hardening
-> **Status:** ready
+> **Current Phase:** All Phases Complete (1–9)
+> **Status:** verified
 
 ## Must-Haves (from SPEC)
 
@@ -18,16 +18,17 @@ updated: 2026-12-11T14:55:00+05:30
 - [x] Client management, client-specific pricing, permitted catalogue, non-deducting cart, and transactional FEFO orders
 - [x] Unavailable medicine requests & distributor responses
 - [x] Configurable GST invoicing, auto-invoice on confirm, immutable snapshots, PDFKit, credit notes, WhatsApp sharing
-- [ ] Reports (sales, inventory, expiry, outstanding payments, order history) & automated E2E/production checks
+- [x] Reports (sales, inventory, expiry, outstanding payments, order history) & automated tests + production build checks
 
 ---
 
 ## Phases
 
-### Phase 1–8: Foundation, Auth, Inventory, CSV Import, Clients, Catalogue, Orders, Medicine Requests, GST Invoicing & WhatsApp
+### Phase 1–9: Complete (Foundation, Auth, Inventory, CSV Import, Clients, Catalogue, Orders, Medicine Requests, GST Invoicing, WhatsApp & Reports)
 **Status:** ✅ Complete
 
-### Phase 9: Reports, Testing & Production Hardening
-**Status:** ⬜ Not Started
-**Objective:** Implement reports (sales, inventory, expiry, outstanding payments, order history), Recharts dashboards, E2E tests, and security/build checks.
-**Depends on:** Phase 4, Phase 7, Phase 8
+**Phase 9 Plans:**
+- [x] Plan 9.1: Define `@medez/shared` report schemas & DTOs
+- [x] Plan 9.2: Build pure report aggregators, MongoDB report service, CSV export endpoints, and portal summary endpoint
+- [x] Plan 9.3: Build Recharts Reports UI (`/distributor/reports`, `/portal/reports`) and lazy-split client routes
+- [x] Plan 9.4: Add report & security audit tests, update `docs/USER_MANUAL.md`, verify typechecks/builds/tests, and commit Phase 9

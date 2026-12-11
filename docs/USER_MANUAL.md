@@ -89,7 +89,15 @@ Manage incoming pharmacy order requests through their lifecycle:
 - **Record Payments:** Log `cash`, `upi`, `neft_rtgs`, `cheque`, `card`, or `adjustment` payments; invoice status updates automatically to `partially_paid` or `paid`.
 - **Cancel & Credit Note:** Cancel a tax invoice with a mandatory reason and automatically issue a linked GST Credit Note (`MEZ-CN-YYYY-NNNN`).
 
-### 2.12 Unavailable Medicine Requests & Notifications
+### 2.12 Reports & Analytics (`/distributor/reports`)
+- Switch across five live reporting tabs with Recharts visualizations and **Export CSV**:
+  - **Sales & GST:** Date-range revenue trend, CGST/SGST/IGST breakdown, credit notes, net sales, collected vs outstanding, top medicines, and top clients.
+  - **Inventory Valuation:** Sellable units, purchase cost value vs wholesale value, and stock status distribution (`in_stock`, `low_stock`, `out_of_stock`).
+  - **Expiry Risk:** Batches bucketed into `Expired`, `0-30 Days`, `31-60 Days`, `61-nearExpiryDays`, and healthy horizon with stock value at risk.
+  - **Outstanding Payments:** Receivables aging (`Current`, `1-30 Days`, `31-60 Days`, `60+ Days`) and per-pharmacy balances due.
+  - **Order History:** Date-filtered order counts and volumes across every lifecycle status.
+
+### 2.13 Unavailable Medicine Requests & Notifications
 - **Medicine Requests (`/distributor/requests`):** Review out-of-stock or unlisted medicine requests from pharmacies and reply with status (`acknowledged`, `sourcing`, `available`, `unavailable`, `fulfilled`), expected availability date, and optional quoted rate.
 - **Notifications (`/distributor/notifications`):** View new order alerts and medicine request notifications and mark them as read.
 - **Audit Logs (`/distributor/audit-logs`):** Search and inspect immutable security and configuration events.
@@ -124,7 +132,8 @@ All pharmacy features live inside the `/portal` workspace and are strictly scope
 ### 3.6 Unavailable Medicine Requests (`/portal/requests`)
 - Submit requests for out-of-stock or unlisted medicines (name, salt, manufacturer, pack size, quantity, urgency, notes) and track distributor sourcing updates and quoted rates.
 
-### 3.7 Notifications (`/portal/notifications`) & Account Security (`/portal/security`)
+### 3.7 Summary (`/portal/reports`), Notifications (`/portal/notifications`) & Account Security (`/portal/security`)
+- View your pharmacy's monthly billed purchase chart, delivered order counts, total invoiced, total paid, and current balance due under **Summary** (`/portal/reports`).
 - Receive notifications when orders are confirmed, dispatched, delivered, rejected, cancelled, or invoiced, or when the distributor responds to a medicine request.
 - Update your login password under **Security**.
 
@@ -138,10 +147,4 @@ All pharmacy features live inside the `/portal` workspace and are strictly scope
    - An immutable GST Tax Invoice (`MEZ-YYYY-NNNN`) is generated automatically.
    - A green confirmation banner displays **Send Invoice to WhatsApp** addressed to the pharmacy's WhatsApp/phone number.
 3. **Distributor** clicks **Dispatch & Deduct Stock** when shipping *(physical stock deducted and logged in Stock Movements)*, then **Mark Delivered** upon delivery.
-4. **Distributor** records payments or issues credit notes under `/distributor/invoices`, while **Pharmacy** downloads/prints its PDF invoice under `/portal/invoices`.
-
----
-
-## 5. Planned Next (Phase 9)
-
-- **Reports & Analytics** (Sales & GST trend reports, Inventory valuation, Expiry reports, Receivables aging, Order history reports, and CSV exports) are scheduled for **Phase 9**.
+4. **Distributor** records payments or issues credit notes under `/distributor/invoices` and tracks revenue, expiry, and receivables aging under `/distributor/reports`, while **Pharmacy** downloads/prints its PDF invoice under `/portal/invoices` and tracks its purchase summary under `/portal/reports`.

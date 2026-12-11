@@ -14,6 +14,7 @@ import { ClientModel } from "../../models/Client.js";
 import { listPermittedCatalogueForClient } from "../catalogue/catalogue.service.js";
 import { createPortalInvoicesRouter } from "../invoices/invoices.routes.js";
 import { createNotificationsRouter } from "../notifications/notifications.routes.js";
+import { createPortalReportsRouter } from "../reports/reports.routes.js";
 import {
   cancelOrder,
   getOrderDetail,
@@ -93,6 +94,7 @@ export function createPortalRouter() {
   router.use("/notifications", createNotificationsRouter("portal"));
   router.use("/requests", createPortalRequestsRouter());
   router.use("/invoices", createPortalInvoicesRouter());
+  router.use("/reports", createPortalReportsRouter());
 
   return router;
 }
