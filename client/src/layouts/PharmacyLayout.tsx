@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { Bell, ClipboardList, KeyRound, LayoutDashboard, LogOut, PackageSearch, Pill, ShoppingCart } from "lucide-react";
+import { Bell, ClipboardList, KeyRound, LayoutDashboard, LogOut, MessageSquarePlus, PackageSearch, Pill, ShoppingCart } from "lucide-react";
 import { apiClient } from "../lib/apiClient";
 import { useAuthStore } from "../stores/authStore";
 import { useCartStore } from "../stores/cartStore";
@@ -77,6 +77,17 @@ export function PharmacyLayout() {
               >
                 <ClipboardList className="h-4 w-4" />
                 Orders
+              </NavLink>
+              <NavLink
+                to="/portal/requests"
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium ${
+                    isActive ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-100"
+                  }`
+                }
+              >
+                <MessageSquarePlus className="h-4 w-4" />
+                Requests
               </NavLink>
               <NavLink
                 to="/portal/notifications"

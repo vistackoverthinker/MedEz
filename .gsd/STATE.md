@@ -1,31 +1,23 @@
 ---
-updated: 2026-12-11T14:17:00+05:30
+updated: 2026-12-11T14:44:00+05:30
 ---
 
 # Project State
 
 ## Current Position
 
-**Milestone:** Milestone 6 — Client Catalogue, Cart & Transactional Orders
-**Phase:** 6 - Client Catalogue, Cart & Transactional Orders (Complete)
-**Status:** verified
-**Plan:** Ready for Phase 7 (Unavailable Medicine Requests)
+**Milestone:** Milestone 7 & 8 — Unavailable Medicine Requests + Auto-GST Invoicing & WhatsApp Share
+**Phase:** 7 - Unavailable Medicine Requests
+**Status:** executing
 
 ## Last Action
 
-Completed Phase 6: added `@medez/shared` GST breakdown utility (`CGST+SGST` vs `IGST`) and order/catalogue/notification schemas, created `Order`, `OrderItem`, and `Notification` Mongoose models, implemented permitted client catalogue, non-deducting cart & order submission, distributor order review with transactional FEFO stock reservation on confirm, physical deduction on dispatch, and reservation release on cancellation, plus Pharmacy & Distributor UIs. Verified `typecheck`, `build:server`, `build:client`, and `25/25` Vitest tests.
+Completed Phase 6 (`c6617d4`). Implementing Phase 7 (`medicine_requests`), followed immediately by Phase 8 (GST invoicing, auto-invoice + WhatsApp on order confirmation, PDFKit, payments, credit notes).
 
 ## Next Steps
 
-1. Implement Phase 7 (`medicine_requests` model, client unavailable-medicine request submission, and distributor response workflow).
-
-## Active Decisions
-
-| Decision | Choice | Made | Affects |
-|----------|--------|------|---------|
-| Non-deducting cart | Cart state lives client-side (Zustand); stock is untouched until `confirm` (reserves) and `dispatch` (deducts) | 2026-12-11 | Phase 6 |
-| Inventory movement accounting | `order_reserve` / `order_release` have `quantityDelta: 0` (soft reservation); `order_deduct` records `-qty` on physical dispatch | 2026-12-11 | Phase 6, 9 |
-| GST split calculation | Intra-state (`supplierStateCode === buyerStateCode`) splits `gstRate` 50/50 into CGST+SGST; inter-state uses IGST | 2026-12-11 | Phase 6, 8 |
+1. Complete and verify Phase 7 (`medicine_requests` shared schemas, model, portal/admin APIs, UI, tests).
+2. Implement Phase 8 (`invoices`, `invoice_items`, `invoice_counters`, `payments`, PDFKit, WhatsApp click-to-chat/Web Share, and auto-invoice generation on in-stock order confirmation).
 
 ## Blockers
 

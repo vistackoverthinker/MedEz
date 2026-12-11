@@ -150,6 +150,14 @@ export function PharmacyCataloguePage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-2">
+                      {!med.inStock ? (
+                        <Link
+                          to={`/portal/requests?medicineId=${med.id}&name=${encodeURIComponent(med.name)}&genericName=${encodeURIComponent(med.genericName)}&manufacturer=${encodeURIComponent(med.manufacturer)}`}
+                          className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100"
+                        >
+                          Request Restock
+                        </Link>
+                      ) : null}
                       <input
                         type="number"
                         min={1}

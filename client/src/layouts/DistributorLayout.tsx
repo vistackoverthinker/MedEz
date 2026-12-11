@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquarePlus,
   Package,
   Pill,
   Settings,
@@ -26,6 +27,7 @@ import { useAuthStore } from "../stores/authStore";
 const navItems = [
   { to: "/distributor", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/distributor/orders", label: "Orders", icon: ShoppingBag, end: false },
+  { to: "/distributor/requests", label: "Medicine Requests", icon: MessageSquarePlus, end: false },
   { to: "/distributor/medicines", label: "Medicines", icon: Package, end: false },
   { to: "/distributor/batches", label: "Batches & FEFO", icon: Layers, end: false },
   { to: "/distributor/suppliers", label: "Suppliers", icon: Truck, end: false },

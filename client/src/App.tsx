@@ -11,6 +11,7 @@ import { CompanySettingsPage } from "./features/distributor/CompanySettingsPage"
 import { CsvImportPage } from "./features/distributor/CsvImportPage";
 import { DistributorOrdersPage } from "./features/distributor/DistributorOrdersPage";
 import { DistributorOverviewPage } from "./features/distributor/DistributorOverviewPage";
+import { DistributorRequestsPage } from "./features/distributor/DistributorRequestsPage";
 import { MedicinesPage } from "./features/distributor/MedicinesPage";
 import { MovementsPage } from "./features/distributor/MovementsPage";
 import { SuppliersPage } from "./features/distributor/SuppliersPage";
@@ -19,6 +20,7 @@ import { PharmacyCartPage } from "./features/pharmacy/PharmacyCartPage";
 import { PharmacyCataloguePage } from "./features/pharmacy/PharmacyCataloguePage";
 import { PharmacyOrdersPage } from "./features/pharmacy/PharmacyOrdersPage";
 import { PharmacyOverviewPage } from "./features/pharmacy/PharmacyOverviewPage";
+import { PharmacyRequestsPage } from "./features/pharmacy/PharmacyRequestsPage";
 import { DistributorLayout } from "./layouts/DistributorLayout";
 import { PharmacyLayout } from "./layouts/PharmacyLayout";
 import { useAuthStore } from "./stores/authStore";
@@ -58,6 +60,7 @@ export function App() {
           <Route path="/distributor" element={<DistributorLayout />}>
             <Route index element={<DistributorOverviewPage />} />
             <Route path="orders" element={<DistributorOrdersPage />} />
+            <Route path="requests" element={<DistributorRequestsPage />} />
             <Route path="medicines" element={<MedicinesPage />} />
             <Route path="batches" element={<BatchesPage />} />
             <Route path="suppliers" element={<SuppliersPage />} />
@@ -78,6 +81,7 @@ export function App() {
             <Route path="catalogue" element={<PharmacyCataloguePage />} />
             <Route path="cart" element={<PharmacyCartPage />} />
             <Route path="orders" element={<PharmacyOrdersPage />} />
+            <Route path="requests" element={<PharmacyRequestsPage />} />
             <Route path="notifications" element={<NotificationsPage scope="portal" />} />
             <Route path="security" element={<ChangePasswordCard />} />
           </Route>

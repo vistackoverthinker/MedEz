@@ -19,6 +19,7 @@ import {
   listOrders,
   submitClientOrder
 } from "../orders/orders.service.js";
+import { createPortalRequestsRouter } from "../requests/requests.routes.js";
 import { getDistributorPublicInfo } from "../settings/settings.service.js";
 
 function paramString(value: string | string[] | undefined): string {
@@ -89,6 +90,7 @@ export function createPortalRouter() {
   );
 
   router.use("/notifications", createNotificationsRouter("portal"));
+  router.use("/requests", createPortalRequestsRouter());
 
   return router;
 }

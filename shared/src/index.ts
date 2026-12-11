@@ -6,6 +6,7 @@ export * from "./schemas/client.js";
 export * from "./schemas/csvImport.js";
 export * from "./schemas/health.js";
 export * from "./schemas/medicine.js";
+export * from "./schemas/medicineRequest.js";
 export * from "./schemas/movement.js";
 export * from "./schemas/notification.js";
 export * from "./schemas/order.js";
